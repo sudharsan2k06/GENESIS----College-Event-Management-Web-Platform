@@ -1,0 +1,205 @@
+{% extends '_base.html' %}
+{% block title %}Explore Events | GENESIS 2.0{% endblock %}
+{% block content %}
+<main class="events-main">
+<section class="events-hero">
+<div class="events-hero__mountains">
+</div>
+<div class="events-hero__mist" aria-hidden="true">
+</div>
+<div class="events-petal-field" aria-hidden="true">
+</div>
+<img class="events-hero__dragon" src="{{ url_for('static', filename='images/emerald-gold-dragon.png') }}" alt="" aria-hidden="true">
+<p class="eyebrow">GENESIS 2.0 · FOUR WAYS TO CREATE</p>
+<p class="events-hero__jp" lang="ja">挑戦 · 創造 · 未来</p>
+<h1>Choose Your <em>Challenge</em>
+</h1>
+<p>Explore. Participate. Conquer.</p>
+<a class="scroll-cue" href="#tracks">↓ &nbsp; DISCOVER THE TRACKS</a>
+</section>
+<section class="tracks-section section-pad" id="tracks">
+<div class="tracks-section__backdrop" aria-hidden="true">
+</div>
+<div class="section-title reveal">
+<p class="eyebrow">THE ARENA AWAITS</p>
+<h2>Our <em>Events</em>
+</h2>
+<p>Choose a track to explore its format, team size and competition details.</p>
+</div>
+<div class="track-grid">
+<article class="track-card track-card--hack reveal">
+<div class="track-card__top">
+<span>01 / BUILD</span>
+<span class="track-icon">⌘</span>
+</div>
+<div class="track-card__visual track-card__visual--hack">
+<span>改善</span>
+</div>
+<h2>KAIZEN HACK</h2>
+<p class="track-tag">Build. Innovate. Lead.</p>
+<div class="track-facts">
+<div>
+<small>TEAM SIZE</small>
+<b>3–4 members</b>
+</div>
+<div>
+<small>TIME</small>
+<b>10:15 AM – 03:15 PM</b>
+</div>
+</div>
+<button class="button button--outline event-open" data-event="kaizen">View Details <span>↗</span>
+</button>
+<a class="button button--red" href="{{ google_form_url or '#google-form-not-configured' }}" data-google-form-link target="_blank" rel="noopener" aria-disabled="{{ 'false' if google_form_url else 'true' }}">Register Now <span>↗</span>
+</a>
+</article>
+<article class="track-card track-card--sql reveal">
+<div class="track-card__top">
+<span>02 / QUERY</span>
+<span class="track-icon">▤</span>
+</div>
+<div class="track-card__visual track-card__visual--sql">
+<span>構造</span>
+</div>
+<h2>SQL DONJON</h2>
+<p class="track-tag">Query. Solve. Win.</p>
+<div class="track-facts">
+<div>
+<small>TEAM SIZE</small>
+<b>2 members</b>
+</div>
+<div>
+<small>TIME</small>
+<b>10:30 AM – 11:30 AM</b>
+</div>
+</div>
+<button class="button button--outline event-open" data-event="sql">View Details <span>↗</span>
+</button>
+<a class="button button--red" href="{{ google_form_url or '#google-form-not-configured' }}" data-google-form-link target="_blank" rel="noopener" aria-disabled="{{ 'false' if google_form_url else 'true' }}">Register Now <span>↗</span>
+</a>
+</article>
+<article class="track-card track-card--ai reveal">
+<div class="track-card__top">
+<span>03 / PROMPT</span>
+<span class="track-icon">✺</span>
+</div>
+<div class="track-card__visual track-card__visual--ai">
+<span>生成</span>
+</div>
+<h2>AI TANZŌ</h2>
+<p class="track-tag">Think. Build. Evolve.</p>
+<div class="track-facts">
+<div>
+<small>TEAM SIZE</small>
+<b>2 members*</b>
+</div>
+<div>
+<small>TIME</small>
+<b>11:30 AM – 12:30 AM*</b>
+</div>
+</div>
+<button class="button button--outline event-open" data-event="ai">View Details <span>↗</span>
+</button>
+<a class="button button--red" href="{{ google_form_url or '#google-form-not-configured' }}" data-google-form-link target="_blank" rel="noopener" aria-disabled="{{ 'false' if google_form_url else 'true' }}">Register Now <span>↗</span>
+</a>
+</article>
+<article class="track-card track-card--tech reveal">
+<div class="track-card__top">
+<span>04 / CONNECT</span>
+<span class="track-icon">✧</span>
+</div>
+<div class="track-card__visual track-card__visual--tech">
+<span>知識</span>
+</div>
+<h2>TECH SENSAI</h2>
+<p class="track-tag">Explore. Create. Excel.</p>
+<div class="track-facts">
+<div>
+<small>TEAM SIZE</small>
+<b>2 members</b>
+</div>
+<div>
+<small>TIME</small>
+<b>12:30 AM – 01:30 AM*</b>
+</div>
+</div>
+<button class="button button--outline event-open" data-event="tech">View Details <span>↗</span>
+</button>
+<a class="button button--red" href="{{ google_form_url or '#google-form-not-configured' }}" data-google-form-link target="_blank" rel="noopener" aria-disabled="{{ 'false' if google_form_url else 'true' }}">Register Now <span>↗</span>
+</a>
+</article>
+</div>
+<p class="schedule-warning">*The official rulebook prints AM for the AI TANZŌ and TECH SENSAI afternoon-adjacent slots. The organising team should confirm AM/PM before publishing the final schedule. AI TANZŌ is described as an individual challenge in its description but lists two members in its team structure; confirmation is required.</p>
+<div class="rulebook-callout">
+<div class="rulebook-callout__icon">巻</div>
+<div>
+<p class="eyebrow">PREPARE BEFORE YOU PARTICIPATE</p>
+<h2>The Official <em>Rulebook</em>
+</h2>
+<p>Read the general guidelines, event formats and track-specific instructions before arriving.</p>
+</div>
+<a class="button button--gold" href="{{ url_for('static', filename='documents/GENESIS-2.0-Official-Rulebook.pdf') }}" download>Download PDF ↓</a>
+</div>
+</section>
+<section class="sponsors sponsors--events section-pad garden-section">
+  <div class="section-title">
+<p class="eyebrow">WITH GRATITUDE</p>
+<h2>Our <em>Sponsors</em>
+</h2>
+</div>
+  <div class="sponsor-river">
+<div class="sponsor-river__track">
+    {% for copy in range(2) %}
+    <div class="sponsor-card" tabindex="0" role="button" aria-expanded="false">
+<span class="sponsor-card__seal">壱</span>
+<div>
+<b>Official Sponsor 01</b>
+<small>Supporting student innovation</small>
+</div>
+<span class="sponsor-popover">
+<b>Official Sponsor 01</b>
+<span>Approved company profile will appear here.</span>
+</span>
+</div>
+    <div class="sponsor-card" tabindex="0" role="button" aria-expanded="false">
+<span class="sponsor-card__seal">弐</span>
+<div>
+<b>Official Sponsor 02</b>
+<small>Empowering tomorrow's ideas</small>
+</div>
+<span class="sponsor-popover">
+<b>Official Sponsor 02</b>
+<span>Approved company profile will appear here.</span>
+</span>
+</div>
+    {% endfor %}
+  </div>
+</div>
+</section>
+</main>
+<div class="modal" id="event-modal" aria-hidden="true">
+<div class="modal__backdrop" data-close>
+</div>
+<section class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+<button class="modal__close" type="button" aria-label="Close" data-close>×</button>
+<p class="eyebrow">GENESIS 2.0 · EVENT BRIEF</p>
+<span class="modal__jp" id="modal-jp" lang="ja">
+</span>
+<h2 id="modal-title">Event details</h2>
+<p id="modal-description" class="modal__description">
+</p>
+<div class="modal__facts" id="modal-facts">
+</div>
+<h3>Format &amp; rules</h3>
+<ul id="modal-rules">
+</ul>
+<p class="modal__note" id="modal-note">
+</p>
+<div class="modal__actions">
+<a class="button button--red" id="modal-register" data-form-url="{{ google_form_url }}" href="{{ google_form_url or '#google-form-not-configured' }}" target="_blank" rel="noopener">Register for this event ↗</a>
+<a class="text-link" href="{{ url_for('static', filename='documents/GENESIS-2.0-Official-Rulebook.pdf') }}" download>Read full rulebook ↓</a>
+</div>
+</section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/events.js') }}" defer>
+</script>{% endblock %}

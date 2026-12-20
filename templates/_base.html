@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f0df">
+  <meta name="description" content="GENESIS 2.0 — Inter-collegiate tech festival, 28 January 2027, St. Thomas College of Arts & Science, Chennai.">
+
+  <title>{% block title %}GENESIS 2.0 | Innovate Beyond the Possible{% endblock %}</title>
+
+  <link
+    rel="preload"
+    href="{{ url_for('static', filename='fonts/japan-ramen.otf') }}"
+    as="font"
+    type="font/otf"
+    crossorigin
+  >
+  <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/site.css') }}"
+  >
+
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <!-- Shared ambient decoration. The homepage intro is NOT placed here. -->
+  <div class="ambient ambient--one" aria-hidden="true"></div>
+  <div class="ambient ambient--two" aria-hidden="true"></div>
+
+  <div class="garden-ornaments" aria-hidden="true">
+    <span class="garden-ornaments__lantern garden-ornaments__lantern--left">🏮</span>
+    <span class="garden-ornaments__lantern garden-ornaments__lantern--right">🏮</span>
+    <span class="garden-ornaments__kite"></span>
+  </div>
+  <div class="garden-petal-layer" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="identity" href="{{ url_for('home') }}" aria-label="GENESIS 2.0 home">
+      <img
+        class="identity__crest"
+        src="{{ url_for('static', filename='images/college-crest.webp') }}"
+        alt="St. Thomas College crest"
+      >
+      <img
+        class="identity__pastor"
+        src="{{ url_for('static', filename='images/pastor.webp') }}"
+        alt="College patron emblem"
+      >
+
+      <span class="identity__copy">
+        <b>ST. THOMAS COLLEGE</b>
+        <small>OF ARTS &amp; SCIENCE</small>
+        <em>Affiliated to the University of Madras</em>
+      </span>
+
+      <span class="identity__divider"></span>
+      <img
+        class="identity__iic"
+        src="{{ url_for('static', filename='images/iic-logo.webp') }}"
+        alt="Institution's Innovation Council"
+      >
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Open navigation"
+      aria-expanded="false"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a
+        href="{{ url_for('home') }}"
+        class="{% if request.endpoint == 'home' %}is-active{% endif %}"
+      >Home</a>
+      <a
+        href="{{ url_for('events') }}"
+        class="{% if request.endpoint == 'events' %}is-active{% endif %}"
+      >Events</a>
+      <a href="{{ url_for('home') }}#about">About</a>
+      <a href="{{ url_for('home') }}#sponsors">Sponsors</a>
+      <a href="{{ url_for('home') }}#timeline">Timeline</a>
+      <a href="{{ url_for('home') }}#contact">Contact</a>
+    </nav>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-wrap">
+        {% for category, message in messages %}
+          <p class="flash">{{ message }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+
+  <footer class="footer" id="contact">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <img
+          src="{{ url_for('static', filename='images/college-crest.webp') }}"
+          alt="College crest"
+        >
+        <div>
+          <b>GENESIS 2.0</b>
+          <span>Innovate • Beyond the Possible</span>
+          <small>Department of Computer Applications</small>
+        </div>
+      </div>
+
+      <div>
+        <span class="footer__label">THE VENUE</span>
+        <p>
+          St. Thomas Hall<br>
+          St. Thomas College of Arts &amp; Science<br>
+          Koyambedu, Chennai – 600 107
+        </p>
+      </div>
+
+      <div>
+        <span class="footer__label">GET IN TOUCH</span>
+        <p>
+          Instagram: @GENESIS_2.0<br>
+          Contact: 90940 37698 · 82200 94437
+        </p>
+      </div>
+
+      <div class="footer__map">
+        <span class="footer__label">FIND THE VENUE</span>
+        <iframe
+          title="Map to St. Thomas College of Arts and Science, Koyambedu, Chennai"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=St.+Thomas+College+of+Arts+and+Science,+Koyambedu,+Chennai&output=embed"
+        ></iframe>
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=St.+Thomas+College+of+Arts+and+Science,+Koyambedu,+Chennai"
+          target="_blank"
+          rel="noopener"
+        >Open directions ↗</a>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      © 2027 Department of Computer Applications · St. Thomas College of Arts &amp; Science
+    </div>
+  </footer>
+
+  <script
+    src="{{ url_for('static', filename='js/site.js') }}"
+    defer
+  ></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
